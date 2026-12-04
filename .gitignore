@@ -1,0 +1,26 @@
+# Gradle / Android
+.gradle/
+local.properties
+*.iml
+.idea/
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+
+# Signing — never commit keystores
+*.keystore
+*.jks
+
+# Node — the shared JS runtime is consumed as a dependency, not vendored
+node_modules/
+
+# Modula parity with modula-native
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
