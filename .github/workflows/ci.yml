@@ -25,14 +25,18 @@ jobs:
   android-build:
     # Runs only once the Gradle wrapper lands (M1: `gradle wrapper` on a
     # machine with the Android SDK). Until then the skeleton is uncompiled
-    # by design and this job is skipped.
-    if: hashFiles('android/gradlew') != ''
+    # by design and the build steps are skipped. (hashFiles is only
+    # recognised in step-level `if` conditions, after checkout — a
+    # job-level `if: hashFiles(...)` fails the whole workflow parse, so
+    # the run creates zero jobs and fails.)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
+        if: hashFiles('android/gradlew') != ''
         with:
           distribution: temurin
           java-version: '17'
       - run: ./gradlew :app:assembleDebug --no-daemon
+        if: hashFiles('android/gradlew') != ''
         working-directory: android
