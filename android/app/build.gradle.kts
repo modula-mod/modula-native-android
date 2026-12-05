@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "digital.modula.app.android"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         // Proposed — Andrei confirms before any Play listing exists (PLAN.md).
